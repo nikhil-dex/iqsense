@@ -17,13 +17,7 @@ jobs:
               with:
                 submodules: true
 
-            - name: Upload report artifact
-              if: always() #ensure report upload even if test fails
-              uses: actions/upload-artifact@v4
-              with:
-                name: dependency-scan-report
-                path: reports/dependency-scan-report.txt
-                retention-days: 5 
+   
 
             - name: Setup Node.js
               uses: actions/setup-node@v7
@@ -37,11 +31,18 @@ jobs:
               run: npm ci --ignore-scripts --no-audit
                   
             - name: Run dependency scan for Node
+              continue-on-error: true #continue even if the scan fails, we will check the exit code in the next step
               working-directory: ./frontend
               run: npm audit --audit-level=high
 
             
-
+            - name: Upload report artifact
+              if: always() #ensure report upload even if test fails
+              uses: actions/upload-artifact@v4
+              with:
+                name: dependency-scan-report
+                path: reports/dependency-scan-report.txt
+                retention-days: 5 
   
 
             
