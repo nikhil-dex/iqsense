@@ -7,7 +7,7 @@ on:
   #     - '!.github/workflows/**'
   #   branches: [advanced]
   workflow_dispatch:
- 
+    
 permissions:
   contents: read
 
