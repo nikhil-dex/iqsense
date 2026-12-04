@@ -32,7 +32,7 @@ jobs:
                 password: ${{secrets.DOCKERHUB_TOKEN}}
 
             - name: Docker Build ${{ matrix.folders}}
-              run: docker build -t ${{vars.DOCKERHUB_USERNAME}}/iqsense-${{matrix.folders}}:latest
+              run: docker build -t ${{vars.DOCKERHUB_USERNAME}}/iqsense-${{matrix.folders}}:latest .
               working-directory: ./${{ matrix.folders }}
 
             - name: Run Trivy vulnerability scanner
