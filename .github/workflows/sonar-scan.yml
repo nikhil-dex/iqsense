@@ -3,12 +3,11 @@
 name: Sonar Scan
 
 on:
-    workflow_call
+    workflow_call:
 
 permissions:
-    contents: read
-    id-token: write
-
+  contents: read
+  
 jobs:
     sonar-scan:
         runs-on: ubuntu-latest
