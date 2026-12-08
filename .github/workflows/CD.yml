@@ -5,6 +5,9 @@ on:
 jobs:
   deploy:
     runs-on: self-hosted
+    strategy:
+      matrix:
+        folder: [frontend, backend]
     steps:
       - name: Code checkout
         uses: actions/checkout@v7
@@ -22,6 +25,7 @@ jobs:
         env:
           DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
           IMAGE_TAG: ${{ github.sha }}
+        working-directory: ${{ matrix.folder }}
         run: |
           docker compose config --quiet
           docker compose pull
