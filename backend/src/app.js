@@ -9,6 +9,7 @@ export function createApp() {
   app.use(express.json({ limit: "16kb" }));
 
   app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
+  app.get("/health", (_req, res) => res.json({ status: "health is ok" }));
   app.get("/api/items", (_req, res) => res.json([
     { id: 1, name: "Item 1" }, { id: 2, name: "Item 2" },
   ]));
